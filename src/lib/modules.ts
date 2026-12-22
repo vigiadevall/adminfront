@@ -2,10 +2,12 @@
 // suma una entrada aquí y crea sus rutas en src/app/.
 
 import { HSE_FEATURES } from "@/components/hse-showcase";
+import { PROCURA_FEATURES } from "@/components/procura-showcase";
 import {
   Boxes,
   Building2,
   HardHat,
+  Warehouse,
   KeyRound,
   ListOrdered,
   Tags,
@@ -32,8 +34,10 @@ export type Module = {
   icon: LucideIcon;
   types?: UserType[];
   submodules: Submodule[];
-  /** Vitrina visual en lugar de enlaces (p.ej. el módulo HSE). Valor = cantidad que muestra la tarjeta. */
+  /** Vitrina visual en lugar de enlaces. Valor = cantidad que muestra la tarjeta. */
   showcase?: number;
+  /** Qué vitrina abre la tarjeta. */
+  vitrina?: "hse" | "procura";
 };
 
 export const MODULES: Module[] = [
@@ -44,6 +48,16 @@ export const MODULES: Module[] = [
     icon: HardHat,
     submodules: [],
     showcase: HSE_FEATURES.length,
+    vitrina: "hse",
+  },
+  {
+    id: "procura",
+    title: "Módulo Procura",
+    description: "Compras y almacén: aprobadores y montos de aprobación, para licenciar como el HSE.",
+    icon: Warehouse,
+    submodules: [],
+    showcase: PROCURA_FEATURES.length,
+    vitrina: "procura",
   },
   {
     id: "clientes",

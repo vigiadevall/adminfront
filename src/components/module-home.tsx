@@ -6,6 +6,7 @@ import { useState } from "react";
 import { modulesFor } from "@/lib/modules";
 import type { SessionUser } from "./auth";
 import { HseShowcase } from "./hse-showcase";
+import { ProcuraShowcase } from "./procura-showcase";
 import { cx } from "./ui";
 
 /**
@@ -70,12 +71,17 @@ export function ModuleHome({ user }: { user: SessionUser }) {
         })}
       </div>
 
-      {open?.showcase && (
+      {open?.vitrina === "hse" && (
         <div id={`mod-${open.id}`} className="mt-4 animate-[fadeUp_200ms_ease-out] motion-reduce:animate-none">
           <HseShowcase />
         </div>
       )}
-      {open && !open.showcase && (
+      {open?.vitrina === "procura" && (
+        <div id={`mod-${open.id}`} className="mt-4 animate-[fadeUp_200ms_ease-out] motion-reduce:animate-none">
+          <ProcuraShowcase />
+        </div>
+      )}
+      {open && !open.vitrina && (
         <div
           id={`mod-${open.id}`}
           className="mt-4 animate-[fadeUp_200ms_ease-out] rounded-lg border border-line bg-surface-raised p-2 motion-reduce:animate-none"
